@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Direct connections are limited to the Nym directory and one Nym gateway; see src/route.ts -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'; connect-src https://validator.nymtech.net wss://pulse6.nymgateway.com:9001"
+    />
+    <title>No Return Address</title>
+    <script type="module" crossorigin src="./assets/index-XkeV1qKS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C-VIEVtR.css">
+  </head>
+  <body data-state="closed">
+    <main>
+      <header>
+        <h1>No Return Address</h1>
+        <p>A BNB Chain test wallet. The chain's servers get your requests, not your IP address.</p>
+      </header>
+
+      <section class="envelope" aria-label="Wallet">
+        <div class="sender">
+          <h2>From</h2>
+          <p id="sender">Your IP address, until the route is open</p>
+        </div>
+        <p class="stamp" aria-hidden="true">BNB<br />testnet</p>
+        <div class="account">
+          <h2>Balance</h2>
+          <p class="balance"><span id="balance">Not read yet</span></p>
+          <p class="token" id="usdt"></p>
+          <p class="address"><code id="address"></code> <button id="copy" type="button">Copy address</button></p>
+          <p class="facts" id="facts"></p>
+          <div id="faucet" hidden>
+            <p>No test BNB yet. Copy your address, get some from the official BNB testnet faucet at this link, then refresh the balance.</p>
+            <!-- Text, not a link: src/lockdown.ts stops the page being left. -->
+            <p class="address"><code id="faucet-url">https://www.bnbchain.org/en/testnet-faucet</code> <button id="copy-faucet" type="button">Copy faucet link</button></p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="primary" id="open" type="button">Open private route</button>
+          <button id="refresh" type="button" disabled>Refresh balance</button>
+        </div>
+        <p class="status" id="status" role="status">Nothing has been sent to BNB Chain. Opening the route and reading your balance took 24 to 62 seconds in our tests.</p>
+      </section>
+
+      <div class="columns">
+        <section aria-labelledby="send-title">
+          <h2 id="send-title">Send test coins</h2>
+          <div id="unknown" role="alert" hidden>
+            <p class="error">This payment may have gone through. Check this transaction before sending again.</p>
+            <p class="address"><code id="unknown-hash"></code> <button id="copy-hash" type="button">Copy hash</button></p>
+            <button id="checked" type="button">I have checked it</button>
+          </div>
+          <form id="send-form" novalidate>
+            <label for="to">To address</label>
+            <input id="to" autocomplete="off" spellcheck="false" placeholder="0x…" aria-describedby="send-error" />
+            <label for="coin">Coin</label>
+            <select id="coin">
+              <option value="BNB">Test BNB</option>
+              <option value="USDT">Test USDT</option>
+            </select>
+            <label for="amount">Amount</label>
+            <input id="amount" inputmode="decimal" autocomplete="off" placeholder="0.001" aria-describedby="send-error" />
+            <p class="error" id="send-error" role="alert"></p>
+            <button class="primary" id="send" type="submit" aria-describedby="send-why" disabled>Send</button>
+            <p id="send-why">Open the private route first.</p>
+          </form>
+          <p class="result" id="result" role="status"></p>
+        </section>
+
+        <section aria-labelledby="log-title">
+          <h2 id="log-title">Route setup and wallet requests</h2>
+          <div class="scroll" tabindex="0" role="region" aria-labelledby="log-title">
+            <table>
+              <thead>
+                <tr><th scope="col">Route</th><th scope="col">What</th><th scope="col">Where</th><th scope="col">Time</th></tr>
+              </thead>
+              <tbody id="log"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        <p>The Nym directory and the first Nym gateway do see your IP address. They do not see what you ask BNB Chain.</p>
+        <p>Test coins only. The wallet key is kept in this browser, so never send real BNB here.</p>
+      </footer>
+    </main>
+  </body>
+</html>

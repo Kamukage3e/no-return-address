@@ -1,0 +1,29 @@
+{
+  "name": "bnb-nym",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "probe": "node src/probe.ts",
+    "drive": "node drive.mjs",
+    "bypass": "node bypass.mjs",
+    "build": "vite build --base ./ --assetsInlineLimit 0",
+    "test": "node --test",
+    "types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/martian-mono": "^5.3.1",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@nymproject/mix-fetch": "3.1.2",
+    "@nymproject/mix-tunnel": "0.3.7",
+    "viem": "2.58.10"
+  },
+  "devDependencies": {
+    "@types/node": "24",
+    "typescript": "7.1.2",
+    "vite": "8.4.2"
+  }
+}
